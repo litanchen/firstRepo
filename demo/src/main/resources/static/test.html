@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+    <h2>用户查询接口测试——传Map参数</h2>
+    <button onclick="testAjax()">Ajax请求</button>
+    <button onclick="testFetch()">Fetch请求</button>
+    <button onclick="testAxios()">Axios请求</button>
+    <button onclick="save()">插入用户</button>
+    <button onclick="updateUser()">更新用户</button>
+    <button onclick="deleteUser()">删除用户</button>
+
+
+
+
+    <!-- Axios CDN -->
+    <script src="https://unpkg.com/axios/dist/axios.min.js"></script>
+    <script>
+        <!--  Ajax（XMLHttpRequest）-->
+       function testAjax() {
+           const xhr = new XMLHttpRequest();
+           xhr.open('POST', 'http://localhost:8080/user/listByMap1');
+           xhr.setRequestHeader('Content-Type', 'application/json');
+           xhr.send(JSON.stringify({
+               id:2,
+               user_name:'lisi'
+           }));
+           xhr.onreadystatechange = function () {
+               if (xhr.readyState === 4 && xhr.status === 200) {
+                   console.log(xhr.responseText);
+               }
+           };
+       }
+
+
+       <!-- Fetch -->
+       function testFetch() {
+           fetch('http://localhost:8080/user/listByMap1',{
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    id:4,
+                    user_name:'zhaoliu'
+                })
+           })
+          .then(res => res.json())
+          .then(data => console.log('Fetch 返回：', data))
+          .catch(err => console.log(err));
+       }
+
+       <!-- Axios -->
+       function testAxios() {
+            <!--axios.post(url, data, config)前两个参数必填data使用json格式-->
+            <!--config	请求配置（headers、params 等）-->
+            axios.post('http://localhost:8080/user/listByMap1',
+                {
+                    id:5,
+                    user_name:'sunqi' <!--此句后面不能有逗号-->
+                },{
+                    headers: {
+                        'Content-Type': 'application/json'
+                    }
+                })
+                .then(res => console.log('Axios 返回：', res.data))
+                .catch(err => console.log(err));
+       }
+        function save() {
+            axios.post('http://localhost:8080/user/save',
+                {
+                    userName:'xxxx' ,
+                    password:'11111'
+                },{
+                    headers: {
+                        'Content-Type': 'application/json'
+                    }
+                })
+                .then(res => console.log('Axios 返回：', res.data))
+                .catch(err => console.log(err));
+       }
+        function updateUser() {
+            axios.put('http://localhost:8080/user/update',
+                {
+                    id:6,
+                    userName: 'yyyyy',
+                    password:'22222'
+                },{
+                    headers: {
+                        'Content-Type': 'application/json'
+                    }
+                })
+                .then(res => console.log('Axios 返回：', res.data))
+                .catch(err => console.log(err));
+       }
+        function deleteUser() {
+
+            axios.delete('http://localhost:8080/user/delete',
+                {
+                    id:6
+                },{
+                    headers: {
+                        'Content-Type': 'application/json'
+                    }
+                })
+                .then(res => console.log('Axios 返回：', res.data))
+                .catch(err => console.log(err));
+       }
+    </script>
+</body>
+</html>
